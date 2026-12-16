@@ -246,3 +246,15 @@ footer {
 	color: var(--green);
 	font-weight: 600;
 }
+
+#cleanup {
+	margin-left: auto;
+	background: #214841;
+	color: #e2fff0;
+	border: 1px solid #4c7368;
+	padding: 6px 10px;
+	font-size: 13px;
+}
+#cleanup:hover {
+	background: #32594f;
+}

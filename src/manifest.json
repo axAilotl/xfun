@@ -1,8 +1,8 @@
 {
 	"manifest_version": 3,
 	"name": "XFun",
-	"version": "2.0.0",
-	"description": "Collapse posts from new or low-follower accounts, see author stats, and add selected words to your X mute list.",
+	"version": "2.1.0",
+	"description": "Review a cleanup CSV alongside X, filter your timeline, see author stats and mute words.",
 	"minimum_chrome_version": "120",
 	"icons": {
 		"16": "icons/16.png",
@@ -11,10 +11,11 @@
 		"128": "icons/128.png"
 	},
 	"action": {
-		"default_title": "XFun • Timeline filters and quick mute",
+		"default_title": "XFun • Cleanup, timeline filters and quick mute",
 		"default_popup": "popup.html"
 	},
-	"permissions": ["storage", "contextMenus"],
+	"permissions": ["storage", "contextMenus", "sidePanel"],
+	"side_panel": { "default_path": "cleanup.html" },
 	"background": { "service_worker": "worker.js" },
 	"content_scripts": [
 		{

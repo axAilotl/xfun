@@ -1,3 +1,4 @@
+import { visibleProfile } from "../cleanup/visible.js";
 import { ACCOUNT_EVENT, profile } from "../filters/accounts.js";
 import { compile, reasonsFor } from "../filters/rules.js";
 import { muteOnX } from "../mute/form.js";
@@ -158,6 +159,9 @@ chrome.storage.onChanged.addListener((changes, area) => {
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
 	if (sender.id !== chrome.runtime.id) return;
 	switch (message.type) {
+		case "cleanup-view":
+			respond(visibleProfile(message));
+			break;
 		case "status":
 			respond({ hidden: document.querySelectorAll(".xfun-collapsed").length });
 			break;

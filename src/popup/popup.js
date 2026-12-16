@@ -7,6 +7,17 @@ const mute = document.getElementById("mute");
 const word = document.getElementById("word");
 const result = document.getElementById("result");
 
+const cleanup = document.getElementById("cleanup");
+cleanup.addEventListener("click", async () => {
+	try {
+		await chrome.sidePanel.open({ windowId: chrome.windows.WINDOW_ID_CURRENT });
+		window.close();
+	} catch {
+		// The full page works in Chromium browsers without a side panel.
+		await chrome.tabs.create({ url: chrome.runtime.getURL("cleanup.html") });
+	}
+});
+
 for (const button of filters.querySelectorAll("nav button")) {
 	button.addEventListener("click", () => {
 		for (const other of filters.querySelectorAll("nav button")) {

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSV cleanup · XFun</title>
+  <link rel="stylesheet" href="cleanup.css" />
+  <script src="cleanup.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="line">
+      <h1><img src="icons/48.png" width="30" height="30" alt="" />XFun <span>Cleanup</span></h1>
+      <div class="line" id="tools" hidden>
+        <button type="button" id="export" title="Export results as CSV">Export</button>
+        <button type="button" id="replace">New CSV</button>
+      </div>
+    </div>
+    <section id="progress" hidden>
+      <div class="line"><strong id="remaining"></strong><span id="fraction"></span></div>
+      <progress aria-label="Review progress" max="1" value="0"></progress>
+      <div class="line counts"><span id="outcomes"></span><span id="excluded"></span></div>
+    </section>
+  </header>
+  <main>
+    <div id="error" role="alert" hidden></div>
+    <input type="file" id="file" accept=".csv,text/csv" aria-label="Cleanup CSV" hidden />
+    <section id="intro">
+      <h2>Review your following list</h2>
+      <p>Load a CSV and review one profile at a time beside X. Your place is saved in this browser.</p>
+      <div id="drop">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M12 15V3m-5 5 5-5 5 5"/></svg>
+        <button type="button" id="choose" class="primary">Choose CSV</button>
+        <span>or drop a file here</span>
+      </div>
+      <h3>Which file should I use?</h3>
+      <p>Use <b>review.csv</b> from X Tools to protect mutuals, whitelisted accounts and private profiles. A basic handle and ID list also works, with fewer checks.</p>
+      <p>Nothing is uploaded. You make each change on X.</p>
+    </section>
+    <section id="workspace" hidden>
+      <div id="caution" hidden>This file lacks complete relationship data. Check for “Follows you” on every profile.</div>
+      <article id="focus">
+        <div class="line">
+          <span class="eyebrow" id="step"></span>
+          <button type="button" id="reopen" class="plain" hidden>Reopen profile ↗</button>
+        </div>
+        <h2 id="identity" dir="auto"></h2>
+        <p id="name" dir="auto"></p>
+        <p id="hint"></p>
+        <p id="observed" role="status" hidden></p>
+        <button type="button" class="primary" id="action"></button>
+        <div class="line options">
+          <button type="button" id="skip">Skip</button>
+          <button type="button" id="keep">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg>
+            Whitelist
+          </button>
+        </div>
+        <label class="tick"><input id="advance" type="checkbox" checked /> Open next profile after each decision</label>
+      </article>
+      <section id="complete" hidden>
+        <h2>Queue complete</h2>
+        <p>Export your results or reopen a decision below. XFun only records the changes you report.</p>
+      </section>
+      <div class="line" id="feedback" hidden>
+        <span id="notice" role="status"></span>
+        <button type="button" id="undo" class="plain" hidden>Undo record</button>
+      </div>
+      <p id="pace"></p>
+      <section id="queue">
+        <div class="line">
+          <h3>Accounts</h3>
+          <select aria-label="Filter accounts" id="filter">
+            <option value="all">All accounts</option>
+            <option value="pending">To review</option>
+            <option value="unfollowed">Unfollowed</option>
+            <option value="skipped">Skipped</option>
+            <option value="whitelisted">Whitelisted</option>
+            <option value="protected">Protected</option>
+          </select>
+        </div>
+        <input type="search" id="search" placeholder="Find a handle, name or ID" aria-label="Search accounts" />
+        <ul id="accounts"></ul>
+        <button type="button" id="more" class="plain" hidden>Show more</button>
+      </section>
+      <section id="files">
+        <strong id="filename" dir="auto"></strong>
+        <p id="summary"></p>
+        <div class="line options">
+          <button type="button" id="clear" class="plain">Clear queue</button>
+        </div>
+      </section>
+    </section>
+    <details id="saved">
+      <summary id="saved-count"></summary>
+      <p>These accounts stay protected across imports on this device. XFun’s Always show list also applies.</p>
+      <input type="file" id="protect-file" accept=".csv,text/csv" aria-label="Whitelist CSV" hidden />
+      <button type="button" id="protect-file-button" class="plain">Import a whitelist CSV</button>
+      <ul id="saved-list"></ul>
+    </details>
+  </main>
+  <dialog id="confirm">
+    <form method="dialog">
+      <h3 id="dialog-title"></h3>
+      <p id="dialog-detail"></p>
+      <div class="line options"><button type="submit" value="cancel">Cancel</button><button type="submit" class="primary" id="accept" value="yes">Continue</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

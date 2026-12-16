@@ -8,6 +8,8 @@ if (manifest.version !== pkg.version) throw new Error("Version mismatch");
 
 const assets = {
 	"manifest.json": "src/manifest.json",
+	"cleanup.html": "src/cleanup/panel.html",
+	"cleanup.css": "src/cleanup/panel.css",
 	"popup.html": "src/popup/popup.html",
 	"popup.css": "src/popup/popup.css",
 	"timeline.css": "src/timeline/timeline.css",
@@ -22,6 +24,7 @@ const result = await build({
 		worker: "src/mute/worker.js",
 		timeline: "src/timeline/index.js",
 		observe: "src/timeline/observe.js",
+		cleanup: "src/cleanup/panel.js",
 		popup: "src/popup/popup.js",
 	},
 	bundle: true,

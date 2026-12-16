@@ -8,11 +8,18 @@ test("ZIP contains exactly the loadable build, with correctly sized Chrome icons
 	const files = unzipSync(await readFile(`dist/xfun-${version}.zip`));
 	const manifest = JSON.parse(new TextDecoder().decode(files["manifest.json"]));
 	assert.equal(manifest.manifest_version, 3);
-	assert.deepEqual(manifest.permissions, ["storage", "contextMenus"]);
+	assert.deepEqual(manifest.permissions, [
+		"storage",
+		"contextMenus",
+		"sidePanel",
+	]);
 	const entries = [
 		"manifest.json",
 		manifest.action.default_popup,
 		manifest.background.service_worker,
+		manifest.side_panel.default_path,
+		"cleanup.js",
+		"cleanup.css",
 		"popup.css",
 		"popup.js",
 		...Object.values(manifest.icons),

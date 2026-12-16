@@ -1,9 +1,9 @@
 {
 	"name": "xfun",
-	"version": "2.0.0",
+	"version": "2.1.0",
 	"private": true,
 	"type": "module",
-	"description": "A Chrome extension for filtering X timelines and muting words on X.",
+	"description": "Review account CSVs, filter X timelines and mute words in Chrome.",
 	"scripts": {
 		"build": "node scripts/build.js",
 		"lint": "biome check src scripts tests package.json",

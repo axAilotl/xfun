@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XFun</title>
+  <link rel="stylesheet" href="popup.css" />
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="line">
+      <h1><img src="icons/48.png" width="32" height="32" alt="" />XFun</h1>
+      <a href="https://x.com/settings/muted_keywords" target="_blank" rel="noreferrer">Muted words <span aria-hidden="true">↗</span></a>
+    </div>
+    <form id="mute">
+      <label for="word">Quick mute</label>
+      <div class="input-bar">
+        <input id="word" type="text" required autocomplete="off" placeholder="Word, phrase or hashtag" />
+        <button type="submit">Mute on X</button>
+      </div>
+    </form>
+    <div id="result" role="status">Or select text on X and right-click to mute.</div>
+  </header>
+  <main>
+    <form id="filters">
+      <div class="line">
+        <h2>Timeline filters</h2>
+        <label class="switch"><span id="enabled-label">On</span><input name="enabled" type="checkbox" aria-label="Timeline filters" /></label>
+      </div>
+      <nav aria-label="Filter settings">
+        <button type="button" aria-controls="accounts" aria-pressed="true">Accounts</button>
+        <button type="button" aria-controls="keywords" aria-pressed="false">Keywords</button>
+        <button type="button" aria-controls="exceptions" aria-pressed="false">Always show</button>
+      </nav>
+      <section id="accounts">
+        <div class="line match">
+          <label for="match">Collapse posts that match</label>
+          <select name="match" id="match">
+            <option value="any">Any rule</option>
+            <option value="all">All rules</option>
+          </select>
+        </div>
+        <label class="line rule">Account age below (days) <input name="minDays" type="number" min="0" max="36500" placeholder="Off" /></label>
+        <label class="line rule">Follower count below <input name="minFollowers" type="number" min="0" max="1000000000" placeholder="Off" /></label>
+        <label class="line rule">Following / followers above <input name="maxRatio" type="number" min="0" max="1000000" placeholder="Off" /></label>
+        <p>Leave a field blank or enter 0 to turn that rule off.</p>
+      </section>
+      <section id="keywords" hidden>
+        <label>Post text<textarea name="postWords" maxlength="5000" rows="2" placeholder="Words or phrases"></textarea></label>
+        <label>Author name, handle or bio<textarea name="profileWords" maxlength="5000" rows="2" placeholder="Words, phrases or emoji"></textarea></label>
+        <p>Separate terms with commas or new lines. Any match hides a post in this browser only.</p>
+      </section>
+      <section id="exceptions" hidden>
+        <label>Always show posts from<textarea name="allowed" maxlength="5000" rows="4" spellcheck="false" placeholder="@handle, @another"></textarea></label>
+        <p>Your posts and accounts you follow or that follow you are exempt when X supplies that information.</p>
+        <p>These exceptions only affect XFun’s local filters.</p>
+      </section>
+      <label class="line switch stats">Show account stats on posts <input type="checkbox" name="badges" /></label>
+    </form>
+  </main>
+  <footer class="line">
+    <span id="saved" role="status">Saved on this device</span>
+    <span id="count"><a href="https://x.com/home" target="_blank" rel="noreferrer">Open X ↗</a></span>
+  </footer>
+</body>
+</html>

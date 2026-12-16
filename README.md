@@ -1,120 +1,49 @@
-# Twitter Ultimate Filter & Block Tool
+# XFun for Chrome
 
-WAY LESS JANKY THAN BEFORE!!!!!
-WARNING THIS BITCH CAN BLOCK MFERS QUICK, I've tested it a bunch, accidentally blocking many mutuals. sowwy. use at your own risk as with any of my personal use vibe coded slop. its a super duper hevily modified fork of twitter block with love to make it something to make twitter suck less for me, but also for friends to use.
+Customize which posts you see on X and add words to your X mute list from the timeline. **A fresh install hides nothing.** The extension runs on its own, with no userscript manager or external service.
 
-A comprehensive userscript that combines Twitter filtering, blocking, and enhancement tools into one unified solution.
+## Install a test build
 
-## 🚀 Features
+1. Extract the XFun ZIP to a folder you plan to keep. If you built the project locally, use `dist/xfun` directly.
+2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and choose the folder containing `manifest.json`.
+3. Pin XFun in the Chrome toolbar and reload any open X tabs. Disable any copy of the old userscript so it can’t change your feed independently.
 
-### 🔍 **Content Filter**
-- **Keyword Filtering**: Hide tweets with banned words/emojis in usernames, names, or bios
-- **Ratio Filtering**: Hide accounts with suspicious following/follower ratios
-- **Minimum Followers**: Filter accounts below follower threshold
-- **Whitelist Support**: CSV-based whitelist for trusted accounts
-- **Mutual Protection**: Never filters accounts you follow or that follow you
+## Mute a word on X
 
-### 📊 **User Stats Badges**
-- **Smart Badges**: Shows following:followers ratio, post count, account age
-- **Relationship Indicators**: 🧑‍🤝‍🧑 mutual, 🧍 follows you, 🚶 you follow, 🤷 no relationship
-- **Sus Score System**: Color-coded quality assessment (🟢 chill, 🟡 meh, 🟠 sketch, 🔴 dumpster fire)
-- **Shared Followers**: Shows mutual connections (cached for performance)
+Select text on X, right-click and choose **Mute “…” on X**. You can also type a word, phrase, emoji or hashtag in **Quick mute** and click **Mute on X**. XFun accepts one line of up to 140 characters.
 
-### 🚫 **Block Tools**
-- **Auto-Block**: Automatically block accounts with specific keywords/emojis
-- **Bulk Blocking**: Block/mute all retweeters or quote tweeters from API data
-- **Quick Block Button**: One-click blocking directly on tweets
-- **Safety Features**: Protects mutuals and followers from accidental blocking
+This changes the signed-in X account. XFun opens X’s own settings in a background tab, fills the native form and submits it using the choices X presents. It checks for the entry before reporting success. If the form changes, X needs a sign-in, or a save can’t be verified, inspect the tab before trying again. To change the duration or undo a mute, open [Muted words](https://x.com/settings/muted_keywords) from the popup. See [X’s muting guide](https://help.x.com/en/using-x/advanced-x-mute-options) for where these mutes apply.
 
-### ⚡ **Quick Actions**
-- **Quick Block**: Fast blocking button on tweets
-- **Not Interested**: One-click "not interested" on home timeline
-- **Smart Integration**: Works with Twitter's existing UI
+## Filter this browser’s timeline
 
-### ⚙️ **Settings**
-- **Visual Panel**: Easy settings interface with gear button (bottom left)
-- **Granular Control**: Enable/disable individual features
-- **Debug Mode**: Detailed logging for troubleshooting
+Settings save automatically on this device and update open X tabs. Local rules don’t block accounts or change your X mute list.
 
-## 📦 Installation
+- **Accounts** lets you set a minimum account age in days, a minimum follower count and a maximum following-to-follower ratio. Blank or zero disables a rule. Choose **Any rule** or **All rules** to combine enabled account rules. Unknown values don’t match. The ratio uses a denominator of one for accounts with zero followers.
+- **Keywords** matches case-insensitive substrings in post text or in the author’s name, handle or bio. Each term works independently of the account rules. Separate terms with commas or new lines.
+- **Always show** exempts the handles you enter. XFun also exempts you, accounts you follow and your followers when X provides that information.
+- **Show account stats** adds age and follower information. Hover over the stats for more details.
 
-1. Install [Tampermonkey](https://www.tampermonkey.net/)
-2. Copy the userscript code from `twitter_all_in_one.js`
-3. Open Tampermonkey Dashboard → Create New Script
-4. Replace default code and save
-5. Visit [twitter.com](https://twitter.com) or [x.com](https://x.com)
+Collapsed posts show a reason and a **Show post** button. Pause **Timeline filters** to restore everything without clearing your settings.
 
-## 🎯 Usage
+## How it works
 
-### Settings
-Click the **gear button** (bottom left) to open settings:
+XFun reads profile fields from timeline responses the web app already receives. It matches the displayed author of each post and updates the page as you scroll. Profiles stay in a bounded, in-memory cache for that tab. Filtering depends on X’s markup and the account data available in each response.
 
-#### Content Filter
-- **Banned Words**: `crypto,nft,bot,spam,🤖,💰,giveaway` (supports emojis)
-- **Minimum Followers**: Default 100
-- **Ratio Limit**: Default 5 (following/followers)
+Chrome storage holds local preferences. The context menu permission enables quick mute on selected text. Content scripts are limited to X and Twitter web pages. The extension doesn’t read cookies or authentication headers, send analytics, or load remote code.
 
-#### Block Tools  
-- **Auto-Block Words**: `scam,fake,impersonator,bot,spam`
-- **Bulk Controls**: Appear on `/retweets` and `/quotes` pages
+## Develop and test
 
-#### UI Features
-- **User Stats Badges**: Shows account quality info
-- **Quick Actions**: Block/not interested buttons on tweets
+Use Node.js 22 or newer and npm.
 
-### Bulk Blocking
-1. Go to `/status/123/retweets` or `/status/123/quotes` pages
-2. Wait for API data to load
-3. Use floating controls (bottom right) to block/mute users
-4. **Dry Run** mode shows preview before actual blocking
-
-## 🔧 Configuration Examples
-
-### Aggressive Setup
-```
-Banned Words: crypto,nft,bot,spam,scam,🤖,💰,giveaway
-Min Followers: 500
-Ratio Limit: 3
-Auto-Block: ON
+```sh
+npm ci
+npm run lint
+npm test
+npm run build
+npx --no-install playwright install chromium --no-shell
+npm run test:browser
 ```
 
-### Light Setup  
-```
-Banned Words: spam,scam,bot
-Min Followers: 50
-Ratio Limit: 10
-Auto-Block: OFF
-```
+The build produces an unpacked extension and a versioned ZIP under `dist/`. Browser tests load it in Chromium using local fixtures for X, including simulated successful and failed saves. To check an update, click **Reload** for XFun in Chrome and refresh X. Confirm a test mute appears in your signed-in account’s list and remove it when finished.
 
-## ⚠️ Safety Features
-
-- **Mutual Protection**: Never blocks people you follow or who follow you
-- **Whitelist**: Bypass all filtering for trusted accounts
-- **Dry Run Mode**: Preview actions before executing
-- **Rate Limiting**: Prevents API throttling
-
-## 🐛 Troubleshooting
-
-**Script not working?**
-- Refresh page after installation
-- Check browser console for errors
-- Enable Debug Mode in settings
-
-**Filtering not working?**
-- Check if accounts are whitelisted or mutuals
-- Verify banned words format (comma-separated)
-
-**Blocking fails?**
-- Ensure you're logged into Twitter
-- Wait if rate limited (15-30 minutes)
-
-## 📝 Notes
-
-- All processing happens locally in your browser
-- Auto-block operates conservatively to avoid false positives  
-- Twitter API changes may temporarily break features
-- Use responsibly and per Twitter's ToS
-
----
-
-**Made with 🍆 for a better Twitter experience**
+The original [XFun userscript](https://github.com/vega-holdings/xfun) and screenshot are preserved in `reference/` for context. The build packages only extension assets and code from `src/`.

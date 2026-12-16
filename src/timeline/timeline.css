@@ -1,0 +1,66 @@
+article.xfun-collapsed > :not(.xfun-row) {
+	/* biome-ignore lint/complexity/noImportantStyles: Override X’s inline display rules only while collapsed. */
+	display: none !important;
+}
+.xfun-row {
+	align-self: stretch;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+	margin: 7px 0 0 52px;
+	color: #638487;
+	font:
+		500 12px / 1.45 system-ui,
+		sans-serif;
+}
+.xfun-row > span {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.xfun-match {
+	margin: 10px 0;
+	padding: 8px 12px;
+	background: #72898e13;
+	border-radius: 12px;
+	font-size: 13px;
+	justify-content: space-between;
+}
+.xfun-row > button {
+	flex-shrink: 0;
+	background: #133f38;
+	color: #b7f8d5;
+	border: 0;
+	border-radius: 20px;
+	cursor: pointer;
+	padding: 6px 12px;
+	font:
+		600 12px system-ui,
+		sans-serif;
+}
+.xfun-row > button:hover {
+	background: #226354;
+}
+.xfun-notice {
+	position: fixed;
+	bottom: 32px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 2147483647;
+	color: white;
+	background: #143d36;
+	border: 1px solid #45796e;
+	border-radius: 16px;
+	padding: 13px 20px;
+	box-shadow: 0 5px 24px #0003;
+	max-width: min(460px, 85vw);
+	overflow-wrap: anywhere;
+	font:
+		500 15px / 1.4 system-ui,
+		sans-serif;
+}
+.xfun-notice[role="alert"] {
+	background: #5a3224;
+	border-color: #9a5b48;
+}

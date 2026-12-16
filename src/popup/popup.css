@@ -1,0 +1,248 @@
+:root {
+	color-scheme: light;
+	font:
+		14px / 1.4 system-ui,
+		sans-serif;
+	color: #142e2b;
+	background: #fcfdfa;
+	--edge: #dbe3db;
+	--muted: #576b64;
+	--green: #096b4d;
+}
+* {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	width: 396px;
+}
+h1,
+h2,
+p {
+	margin: 0;
+}
+header {
+	background: #112e2c;
+	color: #f4fff8;
+	padding: 15px 20px 14px;
+}
+.line,
+h1,
+.switch {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+h1 {
+	font-size: 24px;
+	letter-spacing: -1.1px;
+	gap: 4px;
+	margin-left: -5px;
+}
+h2 {
+	font-size: 18px;
+	letter-spacing: -0.45px;
+}
+a {
+	color: var(--green);
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+header a {
+	color: #98efbe;
+}
+button,
+input,
+textarea,
+select {
+	font: inherit;
+	color: inherit;
+}
+label {
+	font-weight: 550;
+}
+button,
+select,
+.switch {
+	cursor: pointer;
+}
+button {
+	border: 0;
+	border-radius: 8px;
+	font-weight: 650;
+}
+:focus-visible {
+	outline: 3px solid #28ac84;
+	outline-offset: 2px;
+}
+#mute {
+	margin: 14px 0 6px;
+}
+#mute label {
+	font-size: 13px;
+}
+.input-bar {
+	display: flex;
+	padding: 4px;
+	margin-top: 5px;
+	border-radius: 12px;
+	background: white;
+}
+.input-bar input {
+	flex: 1;
+	width: 0;
+	padding: 6px 9px;
+	color: #112e2c;
+	border: 0;
+	border-radius: 8px;
+}
+.input-bar input:focus-visible {
+	outline-offset: -2px;
+}
+.input-bar button {
+	background: #71ecad;
+	color: #11362e;
+	padding: 9px 13px;
+}
+:where(.input-bar) button:hover {
+	background: #8af4bd;
+}
+.input-bar button:disabled {
+	opacity: 0.65;
+	cursor: wait;
+}
+#result {
+	color: #c2d8cc;
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+#result.error {
+	color: #ffc9ad;
+}
+main {
+	padding: 17px 20px 0;
+}
+.switch {
+	color: var(--muted);
+	font-size: 13px;
+}
+.switch input {
+	appearance: none;
+	cursor: pointer;
+	width: 34px;
+	height: 20px;
+	border-radius: 14px;
+	padding: 3px;
+	background: #84948d;
+	margin: 0;
+}
+.switch input::before {
+	content: "";
+	display: block;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: white;
+}
+.switch input:checked {
+	background: var(--green);
+}
+.switch input:checked::before {
+	transform: translateX(14px);
+}
+nav {
+	display: flex;
+	padding: 4px;
+	border-radius: 11px;
+	background: #e9efea;
+	margin: 12px 0;
+}
+nav button {
+	flex: 1;
+	font-size: 13px;
+	background: transparent;
+	padding: 7px 2px;
+	color: #4b625a;
+}
+nav button:hover {
+	color: #112e2c;
+}
+nav button[aria-pressed="true"] {
+	background: white;
+	color: var(--green);
+	box-shadow: 0 1px 3px #132c2626;
+}
+section {
+	min-height: 203px;
+}
+.match,
+.match label {
+	font-size: 13px;
+	color: var(--muted);
+	font-weight: 450;
+}
+select {
+	border: 0;
+	background: transparent;
+	font-weight: 650;
+	color: var(--green);
+	padding: 5px 0;
+}
+.rule {
+	font-weight: 500;
+	font-size: 14px;
+	min-height: 44px;
+}
+input[type="number"],
+textarea {
+	border: 1px solid #cbd8d1;
+	padding: 6px 9px;
+	background: white;
+	border-radius: 8px;
+}
+input[type="number"] {
+	text-align: right;
+	width: 118px;
+	color: #142e2b;
+	font-size: 14px;
+}
+input:invalid:not(#word) {
+	border-color: #a03a10;
+}
+textarea {
+	display: block;
+	width: 100%;
+	margin: 4px 0 9px;
+	resize: vertical;
+	font-weight: 400;
+}
+p {
+	font-size: 12px;
+	color: var(--muted);
+	margin-top: 6px;
+}
+.stats {
+	padding: 12px 0;
+	font-size: 14px;
+	font-weight: 500;
+	color: inherit;
+	border-top: 1px solid var(--edge);
+}
+footer {
+	padding: 10px 20px;
+	background: #f0f4ee;
+	color: var(--muted);
+	font-size: 12px;
+}
+#saved.error {
+	color: #972b0d;
+}
+#count {
+	color: var(--green);
+	font-weight: 600;
+}

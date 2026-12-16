@@ -1,0 +1,43 @@
+{
+	"manifest_version": 3,
+	"name": "XFun",
+	"version": "2.0.0",
+	"description": "Collapse posts from new or low-follower accounts, see author stats, and add selected words to your X mute list.",
+	"minimum_chrome_version": "120",
+	"icons": {
+		"16": "icons/16.png",
+		"32": "icons/32.png",
+		"48": "icons/48.png",
+		"128": "icons/128.png"
+	},
+	"action": {
+		"default_title": "XFun • Timeline filters and quick mute",
+		"default_popup": "popup.html"
+	},
+	"permissions": ["storage", "contextMenus"],
+	"background": { "service_worker": "worker.js" },
+	"content_scripts": [
+		{
+			"matches": [
+				"https://x.com/*",
+				"https://www.x.com/*",
+				"https://twitter.com/*",
+				"https://www.twitter.com/*"
+			],
+			"js": ["timeline.js"],
+			"css": ["timeline.css"],
+			"run_at": "document_start"
+		},
+		{
+			"matches": [
+				"https://x.com/*",
+				"https://www.x.com/*",
+				"https://twitter.com/*",
+				"https://www.twitter.com/*"
+			],
+			"js": ["observe.js"],
+			"run_at": "document_start",
+			"world": "MAIN"
+		}
+	]
+}

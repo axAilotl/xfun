@@ -132,7 +132,7 @@ const signals = {
 	private: "Private account",
 };
 
-function exclusion(field, value) {
+function exclusion(field, value, removeFollowers) {
 	if (!field || field === "bio") return "";
 	const label = value.toLowerCase();
 	if (field === "status") return label === "pending" ? "" : "Not pending";
@@ -146,6 +146,9 @@ function exclusion(field, value) {
 	if (!Object.hasOwn(signals, field)) return "";
 	const yes = /^(?:true|yes|y|1)$/.test(label);
 	if (!yes && !/^(?:false|no|n|0)$/.test(label)) return "Unknown status";
+	if (removeFollowers && field === "outbound") return "";
+	if (removeFollowers && field === "inbound")
+		return yes ? "" : "Not a follower";
 	return yes === (field !== "outbound") ? signals[field] : "";
 }
 
@@ -169,7 +172,7 @@ function combine(row, other) {
 	row.reason = prefer(row.reason, other.reason || "");
 }
 
-export function parseCleanupCsv(text) {
+export function parseCleanupCsv(text, { removeFollowers = false } = {}) {
 	if (typeof text !== "string" || text.includes("\0"))
 		throw Error("Choose a UTF-8 CSV file.");
 	const csv = records(text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n"));
@@ -207,7 +210,11 @@ export function parseCleanupCsv(text) {
 				keys.add(part.id || `@${part.handle.toLowerCase()}`);
 				combine(row, part);
 			} else if (field === "name") row.name ||= value;
-			else row.reason = prefer(row.reason, exclusion(field, value));
+			else
+				row.reason = prefer(
+					row.reason,
+					exclusion(field, value, removeFollowers),
+				);
 		}
 		if (!keys.size || invalid) {
 			skipped++;

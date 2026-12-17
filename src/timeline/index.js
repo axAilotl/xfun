@@ -1,3 +1,4 @@
+import { removeFollower, stopRemoval } from "../cleanup/remove-profile.js";
 import { visibleProfile } from "../cleanup/visible.js";
 import { ACCOUNT_EVENT, profile } from "../filters/accounts.js";
 import { compile, reasonsFor } from "../filters/rules.js";
@@ -159,6 +160,19 @@ chrome.storage.onChanged.addListener((changes, area) => {
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
 	if (sender.id !== chrome.runtime.id) return;
 	switch (message.type) {
+		case "cleanup-remove-follower":
+			if (sender.url !== chrome.runtime.getURL("cleanup.html")) return;
+			void (async () => {
+				try {
+					respond({ result: await removeFollower(message) });
+				} catch (error) {
+					respond({ error: error.message });
+				}
+			})();
+			return true;
+		case "cleanup-stop-removal":
+			if (sender.url === chrome.runtime.getURL("cleanup.html")) stopRemoval();
+			break;
 		case "cleanup-view":
 			respond(visibleProfile(message));
 			break;

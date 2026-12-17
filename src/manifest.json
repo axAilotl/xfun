@@ -1,7 +1,7 @@
 {
 	"manifest_version": 3,
 	"name": "XFun",
-	"version": "2.1.0",
+	"version": "2.2.0",
 	"description": "Review a cleanup CSV alongside X, filter your timeline, see author stats and mute words.",
 	"minimum_chrome_version": "120",
 	"icons": {

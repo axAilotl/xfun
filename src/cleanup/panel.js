@@ -1,4 +1,5 @@
 import { compile } from "../filters/rules.js";
+import { setupFollowerBatch } from "./batch.js";
 import { parseCleanupCsv } from "./import.js";
 import { pacing, profileUrl, resultsCsv, reviewQueue } from "./queue.js";
 
@@ -99,18 +100,36 @@ async function refresh() {
 
 function confirmChange(title, description, action) {
 	const dialog = $("confirm");
+	if (dialog.open) return Promise.resolve(false);
 	text("dialog-title", title);
 	text("dialog-detail", description);
 	text("accept", action);
-	dialog.returnValue = "";
-	dialog.showModal();
-	return new Promise((resolve) =>
+	return new Promise((resolve) => {
+		const listener = new AbortController();
+		const { signal } = listener;
+		function finish(accepted) {
+			listener.abort();
+			dialog.close();
+			resolve(accepted);
+		}
 		dialog.addEventListener(
-			"close",
-			() => resolve(dialog.returnValue === "yes"),
-			{ once: true },
-		),
-	);
+			"submit",
+			(event) => {
+				event.preventDefault();
+				finish(event.submitter?.value === "yes");
+			},
+			{ signal },
+		);
+		dialog.addEventListener(
+			"cancel",
+			(event) => {
+				event.preventDefault();
+				finish(false);
+			},
+			{ signal },
+		);
+		dialog.showModal();
+	});
 }
 
 function resetSearch() {
@@ -552,3 +571,5 @@ chrome.tabs.onRemoved.addListener((id) => {
 setInterval(renderPace, 15000);
 setInterval(cue, 1250);
 void refresh();
+
+setupFollowerBatch(confirmChange);

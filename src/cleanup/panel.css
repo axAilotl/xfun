@@ -379,3 +379,23 @@ dialog::backdrop {
 		font-size: 14px;
 	}
 }
+
+#follower-batch {
+	margin-block: 12px;
+}
+
+#follower-form {
+	display: grid;
+	gap: 8px;
+	margin-block: 12px;
+}
+
+#follower-form input {
+	min-width: 0;
+	width: 100%;
+	font: inherit;
+}
+
+#follower-form label {
+	margin-block-start: 4px;
+}

@@ -91,6 +91,22 @@
         </div>
       </section>
     </section>
+    <details id="follower-batch">
+      <summary>Remove followers in a batch</summary>
+      <form id="follower-form" aria-labelledby="follower-title">
+        <h3 id="follower-title">Remove followers</h3>
+        <p id="follower-help">Choose a CSV containing only the followers you want removed. XFun processes the list after one confirmation.</p>
+        <label for="follower-file">Follower CSV</label>
+        <input id="follower-file" name="file" type="file" accept=".csv,text/csv" aria-describedby="follower-help" />
+        <label for="follower-owner">Your signed-in X handle</label>
+        <input id="follower-owner" name="owner" required pattern="@?[A-Za-z0-9_]{1,15}" autocomplete="off" autocapitalize="none" spellcheck="false" />
+        <div class="line options">
+          <button id="follower-start" type="submit" class="primary">Review batch</button>
+          <button id="follower-stop" type="button" disabled>Stop batch</button>
+        </div>
+        <p id="follower-status" role="status"></p>
+      </form>
+    </details>
     <details id="saved">
       <summary id="saved-count"></summary>
       <p>These accounts stay protected across imports on this device. XFun’s Always show list also applies.</p>
@@ -99,11 +115,11 @@
       <ul id="saved-list"></ul>
     </details>
   </main>
-  <dialog id="confirm">
+  <dialog id="confirm" aria-labelledby="dialog-title">
     <form method="dialog">
       <h3 id="dialog-title"></h3>
       <p id="dialog-detail"></p>
-      <div class="line options"><button type="submit" value="cancel">Cancel</button><button type="submit" class="primary" id="accept" value="yes">Continue</button></div>
+      <div class="line options"><button type="submit" value="cancel" autofocus>Cancel</button><button type="submit" class="primary" id="accept" value="yes">Continue</button></div>
     </form>
   </dialog>
 </body>

@@ -1,12 +1,18 @@
 # XFun for Chrome
 
-Review an account CSV beside X, customize your timeline and mute words from posts. **A fresh install hides nothing.** The extension runs on its own, with no userscript manager or external service.
+Remove followers from a CSV, review unfollows beside X, customize your timeline and mute words from posts. **A fresh install hides nothing.** The extension runs on its own, with no userscript manager or external service.
 
 ## Install a test build
 
 1. Extract the XFun ZIP to a folder you plan to keep. If you built the project locally, use `dist/xfun` directly.
 2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and choose the folder containing `manifest.json`.
 3. Pin XFun in the Chrome toolbar and reload any open X tabs. Disable any copy of the old userscript so it can’t change your feed independently.
+
+## Remove followers in a batch
+
+Open **XFun → CSV cleanup → Remove followers in a batch**. Choose a CSV with a Handle, Username, ID or Profile URL column, enter your signed-in X handle, and confirm the batch once. Use a CSV of people you want removed from your followers. XFun checks each profile and skips accounts that do not follow you or are protected by the CSV or your XFun whitelist.
+
+Keep the panel open while XFun processes the list. It uses X’s profile controls and reloads each changed profile to verify the removal. **Stop batch** pauses the queue. Reopen the panel and choose **Review batch** without selecting a new file to resume. If X changes the UI, switches accounts or refuses a change, XFun pauses at that row. The outgoing follow is untouched. X prohibits scripting its website and can restrict accounts for using it. [X automation rules](https://help.x.com/en/rules-and-policies/x-automation)
 
 ## Review unfollows from a CSV
 
@@ -18,7 +24,7 @@ Open **XFun → CSV cleanup** in the Chrome toolbar. The side panel stays open w
 4. After the profile shows **Follow**, choose **I unfollowed** to record the change locally. The panel checks the visible profile and button before accepting a record. Changed layouts, a different handle, a follow-back or a stale button can block the record. If uncertain, skip the account. By default, a decision opens the next profile in the same review tab. Uncheck **Open next profile after each decision** to pause between profiles.
 5. Close and reopen the panel to resume. **Export** downloads a results CSV. Reloading that file offers only pending rows. **Undo record** edits the local log only. A replacement CSV clears queue progress after confirmation. XFun keeps its separate whitelist and recent launch times across imports.
 
-Cleanup does not send follow or unfollow requests, submit X controls, read session credentials or call a paid API. Opening a profile visits X in the browser. The local queue pauses after 50 profile launches in 15 minutes or 200 in 24 hours, with rolling windows and manual resumption. Those are limits on opening profiles in XFun. The [X API rate table](https://docs.x.com/x-api/fundamentals/rate-limits) applies to API calls. [X’s automation rules](https://help.x.com/en/rules-and-policies/x-automation) prohibit scripting the site and bulk unfollowing.
+Manual unfollow review does not send follow or unfollow requests, submit X controls, read session credentials or call a paid API. Opening a profile visits X in the browser. The local queue pauses after 50 profile launches in 15 minutes or 200 in 24 hours, with rolling windows and manual resumption. Those are limits on opening profiles in XFun. The [X API rate table](https://docs.x.com/x-api/fundamentals/rate-limits) applies to API calls. [X’s automation rules](https://help.x.com/en/rules-and-policies/x-automation) prohibit scripting the site and bulk unfollowing.
 
 The queue and whitelist belong to the local Chrome profile. Changing the signed-in X account does not switch queues. X Tools and XFun do not sync decisions automatically.
 

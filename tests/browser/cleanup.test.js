@@ -49,6 +49,49 @@ before(async () => {
 			!request.isNavigationRequest()
 		)
 			return route.abort();
+		if (
+			["/batchdirect", "/batchconfirm", "/batchgone", "/batchwrong"].includes(
+				url.pathname,
+			)
+		) {
+			const name = url.pathname.slice(1);
+			const owner = name === "batchwrong" ? "other" : "demoowner";
+			return route.fulfill({
+				contentType: "text/html",
+				body: `<a data-testid="AppTabBar_Profile_Link" href="/${owner}">Profile</a>
+				<main><div data-testid="UserName"><div>@${name}</div><span data-testid="userFollowIndicator">Follows you</span></div>
+				<button data-testid="999-unfollow">Following</button>
+				<button data-testid="userActions">More</button></main>
+				<script>
+				const name = ${JSON.stringify(name)};
+				const indicator = document.querySelector('[data-testid="userFollowIndicator"]');
+				const key = 'attempts:' + name;
+				if (localStorage.getItem(key) || name === 'batchgone') indicator.remove();
+				function applyRemoval() {
+					localStorage.setItem(key, String(Number(localStorage.getItem(key)) + 1));
+					indicator.remove();
+				}
+				document.querySelector('[data-testid="userActions"]').onclick = () => {
+					const item = document.createElement('button');
+					item.setAttribute('role', 'menuitem');
+					item.textContent = 'Remove this follower';
+					document.body.append(item);
+					item.onclick = () => {
+						item.remove();
+						if (name !== 'batchconfirm') return applyRemoval();
+						const dialog = document.createElement('div');
+						dialog.setAttribute('role', 'dialog');
+						dialog.innerHTML = '<p>Remove this follower?</p><button data-testid="confirmationSheetConfirm">Remove</button>';
+						document.body.append(dialog);
+						dialog.querySelector('button').onclick = () => {
+							dialog.remove();
+							applyRemoval();
+						};
+					};
+				};
+				</script>`,
+			});
+		}
 		const id = url.pathname.split("/").pop();
 		const handle = {
 			"1800000000000000001": "example",
@@ -218,6 +261,7 @@ test("separate whitelist preview only adds protections after approval, including
 	const whitelist = file("Username,ID\nchanged,'1800000000000000001");
 	await panel.locator("#protect-file").setInputFiles(whitelist);
 	await panel.getByRole("button", { name: "Cancel" }).click();
+	await panel.getByRole("dialog").waitFor({ state: "hidden" });
 	assert.equal(await panel.locator("#identity").innerText(), "@example");
 	await panel.locator("#protect-file").setInputFiles(whitelist);
 	await panel.click("#accept");
@@ -227,4 +271,62 @@ test("separate whitelist preview only adds protections after approval, including
 	await panel.getByText("1 to review", { exact: true }).waitFor();
 	assert.equal(await panel.locator("#excluded").innerText(), "6 protected");
 	assert.equal(traffic.length, 2);
+});
+
+test("one approval removes multiple followers, respects protections and stops on account mismatch", async () => {
+	await panel.evaluate(() =>
+		chrome.storage.local.set({ settings: { allowed: "@allowed" } }),
+	);
+	await panel.reload();
+	await panel.getByText("Remove followers in a batch", { exact: true }).click();
+	await panel.getByLabel("Your signed-in X handle").fill("@demoowner");
+	await panel
+		.getByLabel("Follower CSV")
+		.setInputFiles(
+			file(
+				"handle\n@batchdirect\n@batchconfirm\n@batchgone\n@allowed\n@batchwrong",
+			),
+		);
+	await panel.getByRole("button", { name: "Review batch" }).click();
+	await panel
+		.getByRole("dialog")
+		.getByText(/try to remove up to 4/)
+		.waitFor();
+	assert.equal(
+		traffic.some((entry) => entry.includes("batchdirect")),
+		false,
+	);
+	await panel.getByRole("button", { name: "Start batch" }).click();
+	await panel
+		.locator("#follower-status")
+		.getByText(/2 removed · 2 skipped · 1 remaining.*signed-in account/)
+		.waitFor({ timeout: 20000 })
+		.catch(async (error) => {
+			throw Error(
+				JSON.stringify({
+					status: await panel.locator("#follower-status").innerText(),
+					dialog: await panel
+						.locator("#confirm")
+						.evaluate((dialog) => [dialog.open, dialog.returnValue]),
+					traffic,
+				}),
+				{ cause: error },
+			);
+		});
+	const batchTab = context
+		.pages()
+		.find((tab) => new URL(tab.url()).pathname === "/batchwrong");
+	assert.ok(batchTab);
+	const attempts = await batchTab.evaluate(() =>
+		Object.fromEntries(
+			Object.entries(localStorage).filter(([key]) =>
+				key.startsWith("attempts:"),
+			),
+		),
+	);
+	assert.deepEqual(attempts, {
+		"attempts:batchdirect": "1",
+		"attempts:batchconfirm": "1",
+	});
+	await batchTab.close();
 });

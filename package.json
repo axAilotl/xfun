@@ -1,6 +1,6 @@
 {
 	"name": "xfun",
-	"version": "2.1.0",
+	"version": "2.2.0",
 	"private": true,
 	"type": "module",
 	"description": "Review account CSVs, filter X timelines and mute words in Chrome.",
